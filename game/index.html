@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #22303f;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; height: 100vh; width: 100vw; }
+  #toolbar { width: 160px; flex: 0 0 160px; background: #f4efe4; padding: 8px 8px;
+    display: flex; flex-direction: column; gap: 5px; overflow-y: auto;
+    border-right: 3px solid #22303f; box-sizing: border-box; }
+  #toolbar h1 { font-size: 17px; margin: 0 4px 2px; color: #22303f; letter-spacing: 0.5px; }
+  #toolbar h1 small { display: block; font-size: 11px; font-weight: 400; color: #6e7889; }
+  .tool { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px;
+    border: 2px solid #d8cfb8; border-radius: 9px; background: #fffdf6; cursor: pointer;
+    font-size: 13px; color: #22303f; text-align: left; }
+  .tool:hover { border-color: #b07a3f; }
+  .tool.active { border-color: #22303f; background: #ffe9a8; box-shadow: 0 0 0 2px #ffd94d; }
+  .tool .dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 14px;
+    border: 2px solid rgba(0,0,0,0.25); }
+  .tool .name { flex: 1; font-weight: 600; }
+  .tool .key { font-size: 11px; color: #6e7889; border: 1px solid #d8cfb8;
+    border-radius: 4px; padding: 1px 5px; background: #f4efe4; }
+  .actions { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .action { padding: 6px 6px; border: 2px solid #22303f; border-radius: 9px;
+    background: #22303f; color: #f4efe4; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .action:hover { background: #3a4c60; }
+  #toolbar .hint { font-size: 11px; color: #6e7889; line-height: 1.35; margin: 6px 4px 0; }
+  #stage { position: relative; flex: 1; min-width: 0; background: #7ec3ee; }
+  #game { display: block; width: 100%; height: 100%; touch-action: none; }
+  #challenges { position: absolute; top: 10px; right: 10px; width: 250px;
+    display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .challenge { background: rgba(244, 239, 228, 0.94); border: 2px solid #d8cfb8;
+    border-radius: 9px; padding: 7px 10px; font-size: 12px; color: #22303f; }
+  .challenge b { display: block; font-size: 13px; }
+  .challenge span { color: #5a6675; line-height: 1.35; display: block; margin-top: 2px; }
+  .challenge.done { border-color: #58a34e; background: rgba(220, 245, 210, 0.95); }
+  .challenge.done b { color: #2f6b28; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="toolbar">
+    <h1>TUMBLEWORKS<small>build · drop · topple</small></h1>
+  </aside>
+  <main id="stage">
+    <canvas id="game" width="1120" height="720"
+      aria-label="Tumbleworks: a 2D physics sandbox. Pick a tool, drag on the canvas to build, and try the three challenges."></canvas>
+    <div id="challenges"></div>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
